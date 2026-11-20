@@ -81,6 +81,7 @@ export function MaceLanding({
   const highlights = menuCategories.length
     ? menuCategories.map((category, index) => ({
         id: category._id,
+        slug: category.slug?.current,
         number: String(index + 1).padStart(2, "0"),
         title: category.title,
         description: category.description ?? "",
