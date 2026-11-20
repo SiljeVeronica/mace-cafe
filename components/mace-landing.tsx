@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { SANITY_STUDIO_URL } from "@/lib/sanity"
 import type { SanityAnnouncement, SanityGalleryImage, SanityMenuCategory, SanityMenuEntry, SiteSettings } from "@/lib/sanity"
 const defaultMapsUrl = "https://www.google.com/maps/search/?api=1&query=Storgata+42%2C+6413+Molde"

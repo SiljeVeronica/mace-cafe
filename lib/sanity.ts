@@ -47,6 +47,7 @@ export type SiteSettings = {
 export type SanityMenuCategory = {
   _id: string
   title: string
+  slug?: string
   description?: string
   imageAlt?: string
   imageUrl?: string
@@ -56,6 +57,8 @@ export type SanityMenuEntry = {
   _id: string
   name: string
   category?: string
+  categoryId?: string
+  categorySlug?: string
   description?: string
   price?: string
   imageAlt?: string
@@ -112,6 +115,7 @@ const siteSettingsQuery = `*[_type == "siteSettings"][0]{
 const menuCategoriesQuery = `*[_type == "menuCategory" && isFeatured == true] | order(sortOrder asc, title asc){
   _id,
   title,
+  "slug": slug.current,
   description,
   imageAlt,
   "imageUrl": image.asset->url
@@ -123,6 +127,8 @@ const menuEntriesQuery = `*[_type == "menuItem" && (!defined(isAvailable) || isA
   description,
   price,
   "category": category->title,
+  "categoryId": category._ref,
+  "categorySlug": category->slug.current,
   imageAlt,
   "imageUrl": image.asset->url
 }`
