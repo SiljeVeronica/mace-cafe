@@ -1,29 +1,35 @@
-import Image from "next/image"
+type MenuEntry = {
+  id: string
+  name: string
+  category: string
+  description: string
+  price: string
+}
 
-const menuItems = [
+const menuHighlights = [
   {
     number: "01",
-    title: "Noe godt",
-    description: "Småretter, lunsj og noe søtt – laget for gode pauser.",
+    title: "Mat & småretter",
+    description: "Eksempelkategori · innhold tilpasses av Macé.",
     image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=85",
     alt: "Et vakkert anrettet måltid ved kafébordet",
-    tag: "FRA KJØKKENET",
+    tag: "BILDEEKSEMPEL",
   },
   {
     number: "02",
-    title: "Kaffe, alltid",
-    description: "En god kopp, brygget med omtanke. Akkurat slik du liker den.",
+    title: "Kaffe",
+    description: "Eksempelkategori · innhold tilpasses av Macé.",
     image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85",
     alt: "Nybrygget kaffe servert i en keramikkopp",
-    tag: "NOE VARMT",
+    tag: "BILDEEKSEMPEL",
   },
   {
     number: "03",
-    title: "Bakt i dag",
-    description: "Nybakt, nystekt og aller best sammen med en kopp kaffe.",
+    title: "Bakst & søtt",
+    description: "Eksempelkategori · innhold tilpasses av Macé.",
     image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=85",
     alt: "Nybakt bakst på en trefjøl",
-    tag: "NOE SØTT",
+    tag: "BILDEEKSEMPEL",
   },
 ]
 
@@ -31,7 +37,16 @@ function ArrowUpRight() {
   return <svg aria-hidden="true" className="arrow-up" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
-export function MaceLanding() {
+export function MaceLanding({ menuEntries }: { menuEntries: MenuEntry[] }) {
+  const menuGroups = Array.from(
+    menuEntries.reduce((groups, item) => {
+      const items = groups.get(item.category) ?? []
+      items.push(item)
+      groups.set(item.category, items)
+      return groups
+    }, new Map<string, MenuEntry[]>()),
+  )
+
   return (
     <main>
       <header className="site-header">
@@ -39,7 +54,7 @@ export function MaceLanding() {
         <nav className="desktop-nav" aria-label="Hovedmeny">
           <a href="#meny">Meny</a><a href="#om-oss">Om oss</a><a href="#besok">Besøk oss</a>
         </nav>
-        <a className="instagram-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight /></a>
+        <span className="instagram-link">Instagram <span className="social-placeholder">LENKE KOMMER</span></span>
       </header>
 
       <section className="hero" id="hjem" aria-labelledby="hero-title">
@@ -72,25 +87,46 @@ export function MaceLanding() {
         <div className="menu-heading section-wrap">
           <p className="eyebrow">LITT AV DET VI LIKER</p>
           <h2>Små ting.<br /><em>Stor glede.</em></h2>
-          <p className="menu-disclaimer">Et lite innblikk i det som kan vente deg.<br />Menyen oppdateres – spør oss gjerne om dagens utvalg.</p>
+          <p className="menu-disclaimer">Eksempelbilder for uttrykket.<br />Menypunktene legges inn av de ansatte.</p>
         </div>
         <div className="menu-grid section-wrap">
-          {menuItems.map((item) => (
+          {menuHighlights.map((item) => (
             <article className="menu-card" key={item.number}>
               <div className="menu-image-wrap"><img src={item.image} alt={item.alt} loading="lazy" /><span className="menu-image-tag">{item.tag}</span></div>
               <div className="menu-card-copy"><span className="menu-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><span className="menu-arrow" aria-hidden="true">↗</span></div>
             </article>
           ))}
         </div>
-        <p className="image-note section-wrap">BILDEEKSEMPLER · BYTTES UT MED GODKJENTE MACÉ-BILDER</p>
+        <div className="live-menu section-wrap">
+          <div className="live-menu-heading"><div><p className="eyebrow olive">MENYEN VÅR</p><h3>Fra dagens <em>utvalg.</em></h3></div><a href="/admin/login" className="staff-menu-link">FOR ANSATTE <ArrowUpRight /></a></div>
+          {menuGroups.length > 0 ? (
+            <div className="live-menu-grid">
+              {menuGroups.map(([category, items]) => (
+                <section className="live-menu-category" key={category} aria-label={`Kategori ${category}`}>
+                  <h4>{category}</h4>
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item.id}>
+                        <div><span className="live-menu-name">{item.name}</span>{item.description && <p>{item.description}</p>}</div>
+                        {item.price && <span className="live-menu-price">{item.price}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <p className="live-menu-empty">Menyinnhold kommer her. Ta gjerne kontakt med kaféen for dagens utvalg.</p>
+          )}
+        </div>
+        <p className="image-note section-wrap">BILDEEKSEMPLER · BYTTES UT MED KLIENTGODKJENTE FOTOGRAFIER</p>
       </section>
 
       <section className="gallery section-wrap" aria-labelledby="gallery-title">
         <div className="gallery-heading"><p className="eyebrow olive">TA PLASS, TA DEG TID</p><h2 id="gallery-title">Det er rom<br />for <em>en til.</em></h2><p>En stille stund, en god prat, eller bare lukten av nykvernet kaffe.</p></div>
         <div className="gallery-images">
-          <figure className="gallery-large"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image.png-SOCbGpTzDYz1NiGu3vaEN7rTMTTvIM.webp" alt="Macé Cafe-interiøret med kaffedisk og sitteplasser" loading="lazy" /><figcaption>ET LITE PUSTEROM I MOLDE</figcaption></figure>
-          <figure className="gallery-small"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-rPynazX6vdQ88B4p8QQQ2pYp9E9byr.png" alt="Macé-kopp på et lite bord ved den grønne sittebenken" loading="lazy" /><figcaption>EN GOD KOPP, I GODE OMGIVELSER</figcaption></figure>
-          <figure className="gallery-portrait"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-1r7DmEkai7np4o4icKNrcm56Od4hAH.png" alt="En ansatt serverer ved Macé Cafe" loading="lazy" /><figcaption>VELKOMMEN INNOM</figcaption></figure>
+          <figure className="gallery-large"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-rPynazX6vdQ88B4p8QQQ2pYp9E9byr.png" alt="Macé-kopp på et lite bord ved den grønne sittebenken" loading="lazy" /><figcaption>EN GOD KOPP, I GODE OMGIVELSER</figcaption></figure>
+          <figure className="gallery-small"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-1r7DmEkai7np4o4icKNrcm56Od4hAH.png" alt="En ansatt serverer ved Macé Cafe" loading="lazy" /><figcaption>VELKOMMEN INNOM</figcaption></figure>
         </div>
       </section>
 
@@ -108,8 +144,8 @@ export function MaceLanding() {
       <footer className="site-footer">
         <a href="#hjem" className="wordmark footer-wordmark">MACÉ<span>CAFE</span></a>
         <p>Et lite pusterom i Molde.</p>
-        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FØLG OSS PÅ INSTAGRAM <ArrowUpRight /></a>
-        <span className="footer-credit">UOFFISIELT KONSEPT · 2026</span>
+        <span className="footer-social-placeholder">INSTAGRAM · LENKE KOMMER</span>
+        <span className="footer-credit">UOFFISIELT KONSEPT · 2026 · <a href="/admin/login">FOR ANSATTE</a></span>
       </footer>
     </main>
   )
