@@ -153,3 +153,44 @@ export async function getMaceHomeContent() {
 
   return { settings, menuCategories, menuEntries, galleryImages, announcements }
 }
+
+
+export type MaceMenuCategory = {
+  _id: string
+  title: string
+  slug?: string
+  description?: string
+}
+
+export type MaceMenuItem = {
+  _id: string
+  name: string
+  description?: string
+  price?: string | number
+  categoryId?: string
+}
+
+export async function getMaceMenu() {
+  const categories = await sanity.fetch<MaceMenuCategory[]>(
+    `*[_type == "menuCategory"] | order(sortOrder asc, title asc) {
+      _id,
+      title,
+      "slug": slug.current,
+      description
+    }`
+  )
+
+  const items = await sanity.fetch<MaceMenuItem[]>(
+    `*[_type == "menuItem" &&
+      (!defined(isAvailable) || isAvailable == true)
+    ] | order(sortOrder asc, name asc) {
+      _id,
+      name,
+      description,
+      price,
+      "categoryId": category._ref
+    }`
+  )
+
+  return { categories, items }
+}
