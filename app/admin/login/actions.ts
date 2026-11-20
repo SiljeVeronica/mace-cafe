@@ -1,6 +1,6 @@
 "use server"
 
-import { auth } from "@/lib/auth/server"
+import { getAuth } from "@/lib/auth/server"
 import { isMenuEditorEmail } from "@/lib/auth/access"
 import { redirect } from "next/navigation"
 
@@ -17,10 +17,10 @@ export async function authenticateMenuEditor(_previousState: LoginState, formDat
   try {
     if (intent === "sign-up") {
       const name = String(formData.get("name") ?? "").trim().slice(0, 80) || "Macé-ansatt"
-      const { error } = await auth.signUp.email({ email, name, password })
+      const { error } = await getAuth().signUp.email({ email, name, password })
       if (error) return { error: "Kunne ikke opprette konto. Prøv igjen eller logg inn." }
     } else {
-      const { error } = await auth.signIn.email({ email, password })
+      const { error } = await getAuth().signIn.email({ email, password })
       if (error) return { error: "Kunne ikke logge inn. Sjekk e-post og passord." }
     }
   } catch {

@@ -1,6 +1,6 @@
 "use server"
 
-import { auth } from "@/lib/auth/server"
+import { getAuth } from "@/lib/auth/server"
 import { isMenuEditorEmail } from "@/lib/auth/access"
 import { db } from "@/lib/db"
 import { maceMenuItems } from "@/lib/db/schema"
@@ -9,7 +9,7 @@ import { redirect } from "next/navigation"
 import { revalidatePath } from "next/cache"
 
 async function requireMenuEditor() {
-  const { data } = await auth.getSession()
+  const { data } = await getAuth().getSession()
 
   if (!isMenuEditorEmail(data?.user?.email)) {
     redirect("/admin/login")
@@ -71,6 +71,6 @@ export async function deleteMenuItem(formData: FormData) {
 
 export async function signOutMenuEditor() {
   await requireMenuEditor()
-  await auth.signOut()
+  await getAuth().signOut()
   redirect("/admin/login")
 }
