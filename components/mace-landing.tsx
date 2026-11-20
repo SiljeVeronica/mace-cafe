@@ -65,22 +65,10 @@ export function MaceLanding({ menuEntries }: { menuEntries: MenuEntry[] }) {
           <h1 id="hero-title">Gode dager<br />begynner <em>her.</em></h1>
           <div className="hero-bottom">
             <p>Kaffe, noe godt og litt mer tid<br className="desktop-break" /> til å bare være.</p>
-            <a href="#om-oss" className="hero-scroll">BLI LITT LENGER <span aria-hidden="true">↓</span></a>
+            <a href="#meny" className="hero-scroll">BLI LITT LENGER <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <span className="hero-index">62°44&apos;N&nbsp; 7°09&apos;Ø</span>
-      </section>
-
-      <section className="intro section-wrap" id="om-oss">
-        <p className="eyebrow olive">VELKOMMEN TIL MACÉ</p>
-        <div className="intro-copy">
-          <h2>Et sted å lande.<br /><em>Et sted å møtes.</em></h2>
-          <div className="intro-aside">
-            <p>Midt i Molde finner du et lite pusterom. Kom innom for dagens første kaffe, en lang lunsj eller bare et øyeblikk som er ditt.</p>
-            <a href="#besok" className="text-link">Finn veien til oss <ArrowUpRight /></a>
-          </div>
-        </div>
-        <div className="intro-rule"><span>GODE ØYEBLIKK, SERVERT DAGLIG</span><span>MOLDE · NORGE</span></div>
       </section>
 
       <section className="menu-section" id="meny">
@@ -122,8 +110,8 @@ export function MaceLanding({ menuEntries }: { menuEntries: MenuEntry[] }) {
         <p className="image-note section-wrap">BILDEEKSEMPLER · BYTTES UT MED KLIENTGODKJENTE FOTOGRAFIER</p>
       </section>
 
-      <section className="gallery section-wrap" aria-labelledby="gallery-title">
-        <div className="gallery-heading"><p className="eyebrow olive">TA PLASS, TA DEG TID</p><h2 id="gallery-title">Det er rom<br />for <em>en til.</em></h2><p>En stille stund, en god prat, eller bare lukten av nykvernet kaffe.</p></div>
+      <section className="gallery section-wrap" id="om-oss" aria-labelledby="gallery-title">
+        <div className="gallery-heading"><p className="eyebrow olive">ET STED Å LANDE · ET STED Å MØTES</p><h2 id="gallery-title">Det er rom<br />for <em>en til.</em></h2><p>En stille stund, en god prat, eller bare lukten av nykvernet kaffe.</p></div>
         <div className="gallery-images">
           <figure className="gallery-large"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-rPynazX6vdQ88B4p8QQQ2pYp9E9byr.png" alt="Macé-kopp på et lite bord ved den grønne sittebenken" loading="lazy" /><figcaption>EN GOD KOPP, I GODE OMGIVELSER</figcaption></figure>
           <figure className="gallery-small"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-1r7DmEkai7np4o4icKNrcm56Od4hAH.png" alt="En ansatt serverer ved Macé Cafe" loading="lazy" /><figcaption>VELKOMMEN INNOM</figcaption></figure>
@@ -145,6 +133,7 @@ export function MaceLanding({ menuEntries }: { menuEntries: MenuEntry[] }) {
         <a href="#hjem" className="wordmark footer-wordmark">MACÉ<span>CAFE</span></a>
         <p>Et lite pusterom i Molde.</p>
         <span className="footer-social-placeholder">INSTAGRAM · LENKE KOMMER</span>
+        <span className="footer-designer">Webdesign: Silje Følsvik · Kontaktinfo kommer</span>
         <span className="footer-credit">UOFFISIELT KONSEPT · 2026 · <a href="/admin/login">FOR ANSATTE</a></span>
       </footer>
     </main>
