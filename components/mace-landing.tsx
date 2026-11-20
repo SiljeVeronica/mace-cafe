@@ -43,7 +43,7 @@ export function MaceLanding() {
       </header>
 
       <section className="hero" id="hjem" aria-labelledby="hero-title">
-        <Image className="hero-image" src="/mace-cafe-hero.png" alt="Et lunt kaféinteriør badet i morgenlys" fill priority sizes="100vw" />
+        <img className="hero-image" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image.png-SOCbGpTzDYz1NiGu3vaEN7rTMTTvIM.webp" alt="Macé Cafe-interiøret med disk, kaffemaskin og lune pendellamper" />
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow hero-eyebrow"><span className="status-dot" /> ET LITE PUSTEROM I MOLDE</p>
@@ -88,9 +88,9 @@ export function MaceLanding() {
       <section className="gallery section-wrap" aria-labelledby="gallery-title">
         <div className="gallery-heading"><p className="eyebrow olive">TA PLASS, TA DEG TID</p><h2 id="gallery-title">Det er rom<br />for <em>en til.</em></h2><p>En stille stund, en god prat, eller bare lukten av nykvernet kaffe.</p></div>
         <div className="gallery-images">
-          <figure className="gallery-large"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85" alt="Kaffe tilberedes med omtanke bak disken" loading="lazy" /><figcaption>SMÅ RITUALER, STORE ØYEBLIKK</figcaption></figure>
-          <figure className="gallery-small"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Kaffekopp og bakst på et bord" loading="lazy" /><figcaption>NOE GODT VENTER</figcaption></figure>
-          <span className="gallery-note">ET LITE PUSTEROM<br />I HJERTET AV MOLDE</span>
+          <figure className="gallery-large"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image.png-SOCbGpTzDYz1NiGu3vaEN7rTMTTvIM.webp" alt="Macé Cafe-interiøret med kaffedisk og sitteplasser" loading="lazy" /><figcaption>ET LITE PUSTEROM I MOLDE</figcaption></figure>
+          <figure className="gallery-small"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-rPynazX6vdQ88B4p8QQQ2pYp9E9byr.png" alt="Macé-kopp på et lite bord ved den grønne sittebenken" loading="lazy" /><figcaption>EN GOD KOPP, I GODE OMGIVELSER</figcaption></figure>
+          <figure className="gallery-portrait"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-1r7DmEkai7np4o4icKNrcm56Od4hAH.png" alt="En ansatt serverer ved Macé Cafe" loading="lazy" /><figcaption>VELKOMMEN INNOM</figcaption></figure>
         </div>
       </section>
 

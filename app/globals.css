@@ -71,7 +71,7 @@ a { color: inherit; text-decoration: none; }
 .arrow-up { font-size: 14px; }
 
 .hero { position: relative; display: flex; min-height: min(680px, calc(100svh - 82px)); height: 630px; overflow: hidden; align-items: flex-end; background: #49443a; color: #f7f3e9; }
-.hero-image { object-fit: cover; object-position: center 57%; animation: hero-zoom 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 57%; animation: hero-zoom 1.4s cubic-bezier(.2,.7,.2,1) both; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,22,17,.62) 0%, rgba(21,22,17,.24) 50%, rgba(21,22,17,.02) 100%), linear-gradient(0deg, rgba(23,22,17,.3), transparent 48%); }
 .hero-content { position: relative; z-index: 1; width: 100%; padding: 0 9.1% 5.2%; animation: rise .85s .12s both; }
 .eyebrow { font-size: 9px; letter-spacing: .19em; font-weight: 600; }
@@ -123,13 +123,14 @@ a { color: inherit; text-decoration: none; }
 .gallery-heading { padding-top: 61px; }
 .gallery-heading .eyebrow { margin: 0 0 26px; }
 .gallery-heading > p:last-child { max-width: 250px; margin-top: 26px; }
-.gallery-images { position: relative; min-height: 510px; }
+.gallery-images { position: relative; min-height: 610px; }
 .gallery-images figure { margin: 0; }
 .gallery-images img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gallery-large { position: absolute; left: 0; top: 0; width: 74%; height: 370px; background: #c9c0ae; }
 .gallery-small { position: absolute; width: 43%; height: 246px; right: 0; top: 247px; border: 9px solid var(--cream); background: #c9c0ae; }
+.gallery-portrait { position: absolute; width: 29%; height: 205px; left: 13%; top: 410px; border: 8px solid var(--cream); background: #c9c0ae; }
 .gallery-images figcaption { position: absolute; bottom: -22px; left: 0; font-size: 7px; letter-spacing: .14em; color: #777265; }
-.gallery-small figcaption { left: 9px; }
+.gallery-small figcaption, .gallery-portrait figcaption { left: 8px; }
 .gallery-note { position: absolute; right: 0; top: 41px; writing-mode: vertical-rl; font-size: 7px; letter-spacing: .14em; color: #777265; transform: translateX(21px); }
 
 .visit-section { position: relative; overflow: hidden; background: #414a36; color: #f5f2eb; padding: 103px 0 110px; }
@@ -197,9 +198,10 @@ a { color: inherit; text-decoration: none; }
   .gallery-heading { padding-top: 0; }
   .gallery-heading .eyebrow { margin-bottom: 19px; }
   .gallery-heading > p:last-child { margin-top: 17px; }
-  .gallery-images { width: 100%; min-height: 410px; }
+  .gallery-images { width: 100%; min-height: 535px; }
   .gallery-large { width: 80%; height: 290px; }
   .gallery-small { width: 47%; height: 190px; top: 205px; border-width: 7px; }
+  .gallery-portrait { width: 41%; height: 174px; left: 12%; top: 350px; border-width: 6px; }
   .gallery-note { right: -3px; top: 27px; font-size: 6px; }
   .visit-section { padding: 77px 0 80px; }
   .visit-inner { grid-template-columns: 1fr; gap: 46px; }
