@@ -1,48 +1,124 @@
+
 import Link from "next/link"
+import { getMaceMenu } from "@/lib/sanity"
 
 export const metadata = {
   title: "Meny | MACÉ CAFE",
   description: "Utforsk menyen hos MACÉ CAFE i Molde.",
 }
 
-export default function MenuPage() {
+export default async function MenuPage() {
+  const { categories, items } = await getMaceMenu()
+
   return (
     <main>
       <header className="site-header">
-        <Link href="/" className="wordmark" aria-label="Macé Café – til forsiden">
+        <Link href="/" className="wordmark">
           MACÉ<span>CAFE</span>
         </Link>
+
         <nav className="desktop-nav" aria-label="Hovedmeny">
-          <Link href="/meny" aria-current="page">Meny</Link>
+          <Link href="/meny" aria-current="page">
+            Meny
+          </Link>
           <Link href="/#om-oss">Om oss</Link>
           <Link href="/#besok">Besøk oss</Link>
         </nav>
-        <span className="instagram-link">
-          Instagram <span className="social-placeholder">LENKE KOMMER</span>
-        </span>
       </header>
 
-      <section className="menu-section flex min-h-[62vh] items-center" aria-labelledby="menu-page-title">
-        <div className="section-wrap">
-          <p className="eyebrow olive">MACÉ CAFE · VEL BEKOMME</p>
-          <h1 id="menu-page-title" className="mt-5 font-serif text-[clamp(3rem,8vw,6rem)] leading-[.95] tracking-[-.055em]">
-            Meny
-          </h1>
-          <p className="mt-6 max-w-xl text-sm leading-7 text-muted-foreground">
-            Her finner du kaffe, mat, bakverk og noe godt i glasset. Ta en titt på utvalget og finn din favoritt.
+      <section className="menu-section">
+        <div className="section-wrap py-20">
+          <p className="eyebrow olive">
+            MACÉ CAFE
           </p>
-          <Link href="/" className="text-link mt-7">
-            Tilbake til forsiden
-          </Link>
+
+          <h1 className="mt-5 font-serif text-6xl">
+            Menyen vår
+          </h1>
+
+          <p className="mt-5 text-muted-foreground">
+            Mat, drikke og noe søtt.
+          </p>
+
+          <nav
+            aria-label="Menykategorier"
+            className="mt-12 flex flex-wrap gap-6 border-b pb-5"
+          >
+            {categories.map((category) => (
+              <a
+                key={category._id}
+                href={`#${category.slug || category._id}`}
+                className="text-link"
+              >
+                {category.title}
+              </a>
+            ))}
+          </nav>
+
+          {categories.map((category) => {
+            const products = items.filter(
+              (item) => item.categoryId === category._id
+            )
+
+            return (
+              <section
+                key={category._id}
+                id={category.slug || category._id}
+                className="scroll-mt-28 py-12"
+              >
+                <h2 className="font-serif text-4xl">
+                  {category.title}
+                </h2>
+
+                {category.description && (
+                  <p className="mt-3 text-muted-foreground">
+                    {category.description}
+                  </p>
+                )}
+
+                <div className="mt-8 max-w-2xl">
+                  {products.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      Ingen produkter lagt inn ennå.
+                    </p>
+                  ) : (
+                    products.map((product) => (
+                      <div
+                        key={product._id}
+                        className="flex justify-between gap-6 border-b py-5"
+                      >
+                        <div>
+                          <h3 className="font-medium">
+                            {product.name}
+                          </h3>
+
+                          {product.description && (
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {product.description}
+                            </p>
+                          )}
+                        </div>
+
+                        {product.price != null && (
+                          <span className="whitespace-nowrap">
+                            {product.price} kr
+                          </span>
+                        )}
+                      </div>
+                    ))
+                  )}
+                </div>
+              </section>
+            )
+          })}
         </div>
       </section>
 
       <footer className="site-footer">
-        <Link href="/" className="wordmark footer-wordmark" aria-label="Macé Café – til forsiden">
+        <Link href="/" className="wordmark footer-wordmark">
           MACÉ<span>CAFE</span>
         </Link>
         <p>Vel bekomme!</p>
-        <span className="footer-credit">Webdesign: Silje Følsvik · Kontaktinfo kommer</span>
       </footer>
     </main>
   )
