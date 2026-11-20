@@ -1,6 +1,7 @@
 
 import Link from "next/link"
 import { getMaceMenu } from "@/lib/sanity"
+import MenuSelector from "@/components/menu-selector"
 
 export const metadata = {
   title: "Meny | MACÉ CAFE",
