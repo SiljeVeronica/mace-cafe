@@ -159,26 +159,50 @@ export function MaceLanding({
           ))}
         </div>
         <div className="live-menu section-wrap">
-          <div className="live-menu-heading"><div><p className="eyebrow olive">{settings?.liveMenuEyebrow || "MENYEN VÅR"}</p><h3>{settings?.liveMenuTitle || "Fra dagens utvalg."}</h3></div><a href={SANITY_STUDIO_URL} target="_blank" rel="noreferrer" className="staff-menu-link">FOR ANSATTE <ArrowUpRight /></a></div>
+          <div className="live-menu-heading">
+  <p className="eyebrow olive">VELG KATEGORI</p>
+
+  <a
+    href={SANITY_STUDIO_URL}
+    target="_blank"
+    rel="noreferrer"
+    className="staff-menu-link"
+  >
+    FOR ANSATTE <ArrowUpRight />
+  </a>
+</div>
           <MenuSelector
             categories={menuCategories}
             items={menuEntries}
             showProductImages
             />
-          {announcements.length > 0 && (
-            <div className="announcements" aria-label="Aktuelt fra Macé">
-              {announcements.map((announcement) => (
-                <article className="announcement" key={announcement._id}>
-                  <p className="eyebrow olive">NYTT FRA MACÉ</p>
-                  <h4>{announcement.title}</h4>
-                  {announcement.body && <p>{announcement.body}</p>}
-                </article>
-              ))}
-            </div>
-          )}
+          
         </div>
         <p className="image-note section-wrap">BILDEEKSEMPLER · BYTTES UT MED KLIENTGODKJENTE FOTOGRAFIER</p>
       </section>
+
+  {/* Aktuelt hos Macé */}
+  {announcements.length > 0 && (
+    <section
+  className="aktuelt-section"
+  id="aktuelt"
+  aria-labelledby="aktuelt-title"
+>
+  <div className="section-wrap">
+
+      <h2 id="aktuelt-title">Aktuelt hos Macé</h2>
+
+      <div className="announcements">
+        {announcements.map((announcement) => (
+          <article className="announcement" key={announcement._id}>
+            <h3>{announcement.title}</h3>
+            {announcement.body && <p>{announcement.body}</p>}
+          </article>
+        ))}
+      </div>
+          </div>
+    </section>
+  )}
 
       <section className="gallery section-wrap" id="om-oss" aria-labelledby="gallery-title">
         <div className="gallery-heading"><p className="eyebrow olive">{settings?.galleryEyebrow || "ET STED Å LANDE · ET STED Å MØTES"}</p><h2 id="gallery-title">{settings?.galleryTitle || "Det er rom for en til."}</h2><p>{settings?.galleryIntro || "En stille stund, en god prat, eller bare lukten av nykvernet kaffe."}</p></div>

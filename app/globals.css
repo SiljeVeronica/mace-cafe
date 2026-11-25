@@ -79,7 +79,7 @@ a { color: inherit; text-decoration: none; }
 .menu-arrow { transition: transform .2s ease; }
 .menu-card:hover .menu-arrow { transform: translate(3px,-3px); }
 .image-note { margin-top: 52px; color: #777265; font-size: 7px; letter-spacing: .13em; }
-.live-menu { margin-top: 74px; }
+.live-menu { margin-top: 44px; }
 .live-menu-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid #cfc8b9; }
 .live-menu-heading .eyebrow { margin: 0 0 16px; }
 .live-menu-heading h3 { margin: 0; font: 400 clamp(32px, 4vw, 48px)/1 Georgia, 'Times New Roman', serif; letter-spacing: -.045em; }
@@ -108,7 +108,7 @@ a { color: inherit; text-decoration: none; }
 .gallery-images figure { position: relative; min-width: 0; margin: 0; background: #c9c0ae; }
 .gallery-images img { display: block; width: 100%; height: 100%; min-height: 210px; object-fit: cover; }
 .gallery-large { grid-row: span 2; height: 430px; }
-.gallery-small { margin-top: 80px; height: 240px; }
+.gallery-small {margin-top: 55px; height: 350px;}
 .gallery-extra { height: 220px; }
 .gallery-images figcaption { position: absolute; left: 0; bottom: -20px; color: #777265; font-size: 7px; letter-spacing: .14em; }
 .visit-section { position: relative; overflow: hidden; padding: 103px 0 110px; background: #414a36; color: #f5f2eb; }
@@ -235,7 +235,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .menu-selector-panel {
-  scroll-margin-top: 35px;
+  scroll-margin-top: 190px;
 }
 
 .menu-selector-panel h3 {
@@ -312,5 +312,127 @@ a { color: inherit; text-decoration: none; }
 
   .menu-selector-product {
     align-items: flex-start;
+  }
+}
+
+
+
+/* Større og mer balansert meny */
+
+.menu-selector-tabs {
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.menu-selector-tab {
+  padding: 14px 20px;
+  font-size: 12px;
+}
+
+.menu-selector-panel h3 {
+  font-size: 34px;
+  margin-bottom: 24px;
+}
+
+.menu-selector-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+}
+
+.menu-selector-product {
+  min-width: 0;
+  padding: 22px 0;
+  align-items: flex-start;
+}
+
+.menu-selector-product-copy img {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.menu-selector-product h4 {
+  font-size: 16px;
+}
+
+.menu-selector-product p {
+  font-size: 13px;
+}
+
+.menu-selector-price {
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .menu-selector-products {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-selector-product h4 {
+    font-size: 15px;
+  }
+
+  .menu-selector-product p {
+    font-size: 12px;
+  }
+}
+
+/* AKTUELT HOS MACÉ */
+
+.aktuelt-section {
+  padding-top: 65px;
+  padding-bottom: 65px;
+  background-color: #e1dacd;
+}
+
+.aktuelt-section > .eyebrow {
+  margin-bottom: 24px;
+}
+
+.aktuelt-section .section-wrap > h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  margin: 0 0 48px;
+}
+
+.aktuelt-section .announcements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.aktuelt-section .announcement {
+  border-top: 1px solid #cfc8b9;
+  padding: 25px 0;
+}
+
+
+.aktuelt-section .announcement h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.aktuelt-section .announcement p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #706b60;
+}
+
+@media (max-width: 760px) {
+  .aktuelt-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .aktuelt-section .announcements {
+    grid-template-columns: 1fr;
   }
 }
