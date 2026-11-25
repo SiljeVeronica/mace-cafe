@@ -1,3 +1,4 @@
+import MenuSelector from "@/components/menu-selector"
 import Link from "next/link"
 import { SANITY_STUDIO_URL } from "@/lib/sanity"
 import type { SanityAnnouncement, SanityGalleryImage, SanityMenuCategory, SanityMenuEntry, SiteSettings } from "@/lib/sanity"
@@ -64,6 +65,15 @@ function splitHeadline(value: string) {
   return [words.slice(0, breakAt).join(" "), words.slice(breakAt).join(" ")].filter(Boolean)
 }
 
+function categorySlug(title: string, slug?: string) {
+  return slug || title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+}
+
 export function MaceLanding({
   settings,
   menuCategories,
@@ -82,6 +92,7 @@ export function MaceLanding({
         id: category._id,
         number: String(index + 1).padStart(2, "0"),
         title: category.title,
+        slug: categorySlug(category.title, category.slug),
         description: category.description ?? "",
         imageUrl: category.imageUrl ?? imageExamples[index % imageExamples.length].imageUrl,
         imageAlt: category.imageAlt ?? category.title,
@@ -90,19 +101,11 @@ export function MaceLanding({
     : imageExamples.map((item, index) => ({
         ...item,
         id: `example-${index}`,
+        slug: categorySlug(item.title),
         number: String(index + 1).padStart(2, "0"),
         imageIsPlaceholder: true,
       }))
   const visibleGallery = galleryImages.length ? galleryImages : galleryExamples
-  const menuGroups = Array.from(
-    menuEntries.reduce((groups, item) => {
-      const category = item.category || "Annet"
-      const items = groups.get(category) ?? []
-      items.push(item)
-      groups.set(category, items)
-      return groups
-    }, new Map<string, SanityMenuEntry[]>()),
-  )
   const heroTitle = settings?.heroTitle || "Gode dager begynner her."
   const heroLines = splitHeadline(heroTitle)
   const mapsUrl = safeHttpUrl(settings?.mapsUrl, defaultMapsUrl) ?? defaultMapsUrl
@@ -145,36 +148,23 @@ export function MaceLanding({
         </div>
         <div className="menu-grid section-wrap">
           {highlights.map((item) => (
-            <article className="menu-card" key={item.id}>
+            <a
+              className="menu-card"
+              key={item.id}
+               href={menuCategories.length ? `#${encodeURIComponent(item.slug)}` : "#meny"}
+>
               <div className="menu-image-wrap"><img src={item.imageUrl} alt={item.imageAlt} loading="lazy" /><span className="menu-image-tag">{item.imageIsPlaceholder ? "BILDEEKSEMPEL" : "FRA MENYEN"}</span></div>
               <div className="menu-card-copy"><span className="menu-number">{item.number}</span><div><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div><span className="menu-arrow" aria-hidden="true">↗</span></div>
-            </article>
+            </a>
           ))}
         </div>
         <div className="live-menu section-wrap">
           <div className="live-menu-heading"><div><p className="eyebrow olive">{settings?.liveMenuEyebrow || "MENYEN VÅR"}</p><h3>{settings?.liveMenuTitle || "Fra dagens utvalg."}</h3></div><a href={SANITY_STUDIO_URL} target="_blank" rel="noreferrer" className="staff-menu-link">FOR ANSATTE <ArrowUpRight /></a></div>
-          {menuGroups.length > 0 ? (
-            <div className="live-menu-grid">
-              {menuGroups.map(([category, items]) => (
-                <section className="live-menu-category" key={category} aria-label={`Kategori ${category}`}>
-                  <h4>{category}</h4>
-                  <ul>
-                    {items.map((item) => (
-                      <li key={item._id}>
-                        <div className="live-menu-item-content">
-                          {item.imageUrl && <img className="live-menu-thumbnail" src={item.imageUrl} alt={item.imageAlt || ""} loading="lazy" />}
-                          <div><span className="live-menu-name">{item.name}</span>{item.description && <p>{item.description}</p>}</div>
-                        </div>
-                        {item.price && <span className="live-menu-price">{item.price}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          ) : (
-            <p className="live-menu-empty">{settings?.emptyMenuText || "Menyinnhold kommer her. Ta gjerne kontakt med kaféen for dagens utvalg."}</p>
-          )}
+          <MenuSelector
+            categories={menuCategories}
+            items={menuEntries}
+            showProductImages
+            />
           {announcements.length > 0 && (
             <div className="announcements" aria-label="Aktuelt fra Macé">
               {announcements.map((announcement) => (

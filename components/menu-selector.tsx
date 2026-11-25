@@ -110,12 +110,6 @@ export default function MenuSelector({
     return () => window.removeEventListener("hashchange", selectFromHash)
   }, [categories])
 
-  useEffect(() => {
-    if (!activeCategory) return
-    const slug = slugForCategory(activeCategory)
-    if (decodeURIComponent(window.location.hash.slice(1)) !== slug) return
-    document.getElementById(slug)?.scrollIntoView({ behavior: "smooth", block: "start" })
-  }, [activeCategory])
 
   const cards: CategoryCard[] = categories.map((category, index) => {
     const fallback = categoryImageFallbacks[slugForCategory(category)]
