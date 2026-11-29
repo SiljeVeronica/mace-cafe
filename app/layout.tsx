@@ -3,9 +3,13 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'MACÉ CAFE — Et lite pusterom i Molde',
-  description: 'Kaffe, noe godt og litt mer tid til å bare være. Besøk MACÉ CAFE i Storgata 42, Molde.',
+  title: 'MACÉ CAFE — Nettsidekonsept',
+  description: 'Uoffisielt nettsidekonsept utviklet som et selvstendig porteføljeprosjekt.',
   generator: 'v0.app',
+  robots: {
+    index: false,
+    follow: false,
+  },
 }
 
 export const viewport: Viewport = {
