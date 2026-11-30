@@ -2,80 +2,79 @@
 
 A responsive website concept for a local café in Molde, Norway.
 
-The project explores how modern web technologies can be combined
-with a headless CMS to create a visually engaging website with
-flexible and easy-to-manage content.
+This independent portfolio project explores how Next.js, React and Sanity CMS can be combined to create a modern, visually engaging website with flexible content management.
 
 ## Live Demo
 
-https://mace-cafe-landing-page.vercel.app
+[View website](https://mace-cafe-landing-page.vercel.app)
+
+*Work in progress. Images, menu items and prices may be illustrative placeholders.*
 
 ## Features
 
 - Responsive design for desktop and mobile
-- Dynamic menu with product categories
-- Content management through Sanity Studio
-- Editable text, images and menu items
+- Interactive menu with selectable product categories
+- Dynamic content retrieved from Sanity CMS
+- Editable menu items, prices, images and website text
 - Reusable React components
-- Component-based frontend architecture
-- Continuous deployment through Vercel
+- Support for announcements and seasonal campaigns
+- Deployment through Vercel
 
 ## Tech Stack
 
 | Technology | Purpose |
-|------------|---------|
-| Next.js | Web application framework |
+|---|---|
+| Next.js | React framework and server-side data fetching |
 | React | Component-based user interface |
 | TypeScript | Type-safe development |
-| Tailwind CSS | Styling and responsive design |
-| Sanity CMS | Content management and structured data |
-| GROQ | Querying content from Sanity |
+| Tailwind CSS & CSS | Styling and responsive layouts |
+| Sanity CMS | Content management |
+| GROQ | Querying structured content |
 | Git & GitHub | Version control |
 | Vercel | Hosting and deployment |
 
 ## Content Management
 
-The website uses Sanity as a headless CMS, separating content
-management from the frontend application.
-
-The goal is to allow café staff to manage website content
-without modifying the source code.
+The website uses Sanity as a headless CMS, separating content management from frontend development.
 
 Content models include:
 
-- Menu categories and items
-- Images
-- Hero section
-- About section
-- Opening hours and visitor information
-- Gallery
+- Menu categories and menu items
+- Website text and hero content
+- Images and gallery
+- Opening hours and contact information
+- Announcements and seasonal campaigns
 
-Structured content is retrieved from Sanity and displayed
-through reusable frontend components.
+Content is retrieved from Sanity using GROQ queries and rendered through React components.
+
+This allows website content to be updated without making changes to the frontend source code.
+
+## My Contributions
+
+My work on the project includes:
+
+- Customizing the website's visual design, layout and typography
+- Developing and refining the interactive menu experience
+- Working with React components and TypeScript
+- Integrating and testing content retrieved from Sanity CMS
+- Adjusting responsive styling and page structure
+- Using Git branches and commits to manage development
 
 ## Development Process
 
-This project was initiated independently to gain practical
-experience with modern web development, CMS integration,
-responsive design and deployment.
+The project was initially bootstrapped using v0 and subsequently developed and customized in Visual Studio Code.
 
-The project was initially bootstrapped using v0 and further
-developed in VS Code, with a focus on frontend development,
-CMS integration and structured content management.
+Development involves a combination of manual coding, documentation, testing and AI-assisted tools, including v0 and Gemini CLI.
 
-AI-assisted tools such as v0 and Gemini CLI are used alongside
-documentation, manual code adjustments and testing throughout
-the development process.
+A key objective is to gain practical experience with the full development workflow, from frontend implementation and CMS integration to version control and deployment.
 
 ## Getting Started
 
-Install dependencies:
+Clone the repository and install dependencies:
 
 ```bash
 npm install
 ```
-
-Configure the required Sanity environment variables locally.
 
 Start the development server:
 
@@ -83,10 +82,14 @@ Start the development server:
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+The application currently connects to a Sanity project configured in `lib/sanity.ts`. Access to the corresponding Sanity project is required to manage its content.
 
 ## Project Status
 
-This is an independent portfolio project currently under
-development. It is a website concept and is not an official
-website commissioned by MACÉ Café.
+**Independent portfolio project – under development.**
+
+This website is an unofficial concept created for learning and portfolio purposes. It has not been commissioned or approved by MACÉ Café.
+
+Images, products, prices and other content are included for demonstration purposes and are subject to replacement or approval before any official use.
